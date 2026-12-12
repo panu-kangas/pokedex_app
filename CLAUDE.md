@@ -28,6 +28,7 @@ See `docs/testing.md` for strategy, gaps and conventions.
 
 - API: `apps/api/test/`, Supertest against `createApp()` with an in-memory MongoDB (`useTestDb()` + fixtures in `test/helpers.ts`). `tsconfig.build.json` keeps tests out of `dist`.
 - Web: colocated `*.test.ts(x)`, jsdom + Testing Library; mock `api/client` rather than `fetch` in component tests. Fixtures in `src/test/`.
+- jest-dom's matcher types come from `apps/web/src/test/jest-dom.d.ts`, not jest-dom's own `vitest` types, which break whenever npm nests `vitest` under a workspace (Dependabot does this).
 
 ## Deployment gotchas
 
